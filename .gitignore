@@ -1,0 +1,3 @@
+.env
+.env.*
+*.postman_environment.local.json

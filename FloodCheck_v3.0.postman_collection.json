@@ -1,0 +1,763 @@
+{
+  "info": {
+    "_postman_id": "b7c2d9a1-4f8e-4c3a-9d12-fc3000000002",
+    "name": "FloodCheck API v3.0",
+    "description": "Official Postman Collection for FloodCheck v3.0 by JordySupport LLC.\n\nProvides FEMA NFHL flood zones, FIRM panels, LOMA/LOMR map amendments, LiMWA Coastal A flags, USFWS CBRA, FEMA CRS automatic discounts, NHC SLOSH storm-surge depths, multi-state evacuation zones, USGS elevation, FEMA NRI risk scores, OpenFEMA disaster history, and batch enrichment.\n\nSupports both RapidAPI Gateway (`X-RapidAPI-Key` + `X-RapidAPI-Host`) and Direct Railway Origin (`X-Web-App-Secret`).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://floodcheck-api-v1-1.p.rapidapi.com",
+      "type": "string"
+    },
+    {
+      "key": "X-RapidAPI-Key",
+      "value": "YOUR_RAPIDAPI_KEY",
+      "type": "string"
+    },
+    {
+      "key": "X-RapidAPI-Host",
+      "value": "floodcheck-api-v1-1.p.rapidapi.com",
+      "type": "string"
+    },
+    {
+      "key": "X-Web-App-Secret",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "description": "Service health and upstream circuit-breaker status endpoints (unauthenticated).",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Returns API version (3.0.0), timestamp, and upstream circuit-breaker status."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/health",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"ok\",\n  \"version\": \"3.0.0\",\n  \"ts\": 1765550000,\n  \"upstreams\": {\n    \"fema\": { \"state\": \"closed\", \"failures\": 0 },\n    \"census\": { \"state\": \"closed\", \"failures\": 0 },\n    \"epqs\": { \"state\": \"closed\", \"failures\": 0 }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "HEAD Health",
+          "request": {
+            "method": "HEAD",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Lightweight uptime probe returning HTTP 200 with empty body."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Flood Zone",
+      "description": "FEMA NFHL flood zone determination by coordinates or US street address.",
+      "item": [
+        {
+          "name": "GET Flood Zone (Coordinates - JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/flood-zone?lat=26.9298&lon=-82.0454",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "flood-zone"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "26.9298",
+                  "description": "Latitude (WGS84, -90 to 90)"
+                },
+                {
+                  "key": "lon",
+                  "value": "-82.0454",
+                  "description": "Longitude (WGS84, -180 to 180)"
+                }
+              ]
+            },
+            "description": "Look up FEMA NFHL flood zone, SFHA flag, static BFE, and vertical datum for WGS84 coordinates."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Flood Zone (Coordinates - GeoJSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/flood-zone?lat=26.9298&lon=-82.0454&format=geojson",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "flood-zone"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "26.9298"
+                },
+                {
+                  "key": "lon",
+                  "value": "-82.0454"
+                },
+                {
+                  "key": "format",
+                  "value": "geojson",
+                  "description": "Return RFC 7946 GeoJSON Feature"
+                }
+              ]
+            },
+            "description": "Returns an RFC 7946 GeoJSON Feature (`application/geo+json`) wrapping the flood zone payload."
+          },
+          "response": [
+            {
+              "name": "200 GeoJSON Feature",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/v1/flood-zone?lat=26.9298&lon=-82.0454&format=geojson",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "flood-zone"
+                  ],
+                  "query": [
+                    { "key": "lat", "value": "26.9298" },
+                    { "key": "lon", "value": "-82.0454" },
+                    { "key": "format", "value": "geojson" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/geo+json"
+                }
+              ],
+              "body": "{\n  \"type\": \"Feature\",\n  \"geometry\": {\n    \"type\": \"Point\",\n    \"coordinates\": [-82.0454, 26.9298]\n  },\n  \"properties\": {\n    \"query\": { \"lat\": 26.9298, \"lon\": -82.0454 },\n    \"flood_zone\": {\n      \"zone\": \"AE\",\n      \"in_sfha\": true,\n      \"base_flood_elevation_ft\": 9.0\n    },\n    \"meta\": {\n      \"version\": \"3.0.0\",\n      \"cached\": false,\n      \"stale\": false,\n      \"sources_queried\": [\"fema_nfhl\"],\n      \"partial_failures\": [],\n      \"latency_ms\": 182\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET Flood Zone by Address (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/flood-zone/by-address?address=326 W Marion Ave, Punta Gorda, FL 33950",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "flood-zone",
+                "by-address"
+              ],
+              "query": [
+                {
+                  "key": "address",
+                  "value": "326 W Marion Ave, Punta Gorda, FL 33950",
+                  "description": "US street address (minimum 5 characters)"
+                }
+              ]
+            },
+            "description": "Geocodes a US street address (US Census Geocoder with Nominatim fallback) and returns FEMA flood zone data."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Flood Zone by Address (GeoJSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/flood-zone/by-address?address=326 W Marion Ave, Punta Gorda, FL 33950&format=geojson",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "flood-zone",
+                "by-address"
+              ],
+              "query": [
+                {
+                  "key": "address",
+                  "value": "326 W Marion Ave, Punta Gorda, FL 33950"
+                },
+                {
+                  "key": "format",
+                  "value": "geojson"
+                }
+              ]
+            },
+            "description": "Geocodes a US street address and returns an RFC 7946 GeoJSON Feature."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Storm Surge & SLOSH Depth",
+      "description": "Multi-state hurricane evacuation zones and NOAA/NHC SLOSH MOM storm-surge inundation depths.",
+      "item": [
+        {
+          "name": "GET Storm Surge Zone (Coordinates)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/storm-surge?lat=26.9298&lon=-82.0454",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "storm-surge"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "26.9298"
+                },
+                {
+                  "key": "lon",
+                  "value": "-82.0454"
+                }
+              ]
+            },
+            "description": "Queries multi-state evacuation zone registry (FL, SC, NC, VA, NYC, MA, TX Upper Gulf) by coordinates."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Storm Surge Zone (Address - GeoJSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/storm-surge?address=326 W Marion Ave, Punta Gorda, FL 33950&format=geojson",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "storm-surge"
+              ],
+              "query": [
+                {
+                  "key": "address",
+                  "value": "326 W Marion Ave, Punta Gorda, FL 33950"
+                },
+                {
+                  "key": "format",
+                  "value": "geojson"
+                }
+              ]
+            },
+            "description": "Queries multi-state evacuation zone registry by street address and returns GeoJSON."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Surge Depth (Coordinates & Category)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/surge-depth?lat=26.9298&lon=-82.0454&category=3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surge-depth"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "26.9298"
+                },
+                {
+                  "key": "lon",
+                  "value": "-82.0454"
+                },
+                {
+                  "key": "category",
+                  "value": "3",
+                  "description": "Optional Saffir-Simpson hurricane category (1-5); omit for all modeled categories"
+                }
+              ]
+            },
+            "description": "Queries NOAA/NHC SLOSH MOM inundation depth COGs with automatic region routing (CONUS, PR, USVI, HI, SoCal)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Surge Depth (Address - GeoJSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/surge-depth?address=326 W Marion Ave, Punta Gorda, FL 33950&format=geojson",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surge-depth"
+              ],
+              "query": [
+                {
+                  "key": "address",
+                  "value": "326 W Marion Ave, Punta Gorda, FL 33950"
+                },
+                {
+                  "key": "format",
+                  "value": "geojson"
+                }
+              ]
+            },
+            "description": "Queries all modeled SLOSH categories for a street address and returns an RFC 7946 GeoJSON Feature."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Risk Summary & Batch",
+      "description": "Composite FloodCheck v3.0 risk assessment and batch enrichment endpoints.",
+      "item": [
+        {
+          "name": "GET Risk Summary (Coordinates - JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/risk-summary?lat=26.9298&lon=-82.0454",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "risk-summary"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "26.9298"
+                },
+                {
+                  "key": "lon",
+                  "value": "-82.0454"
+                }
+              ]
+            },
+            "description": "Composite v3.0 report: FEMA zone, BFE contour fallback, FIRM panel, LOMA/LOMR, LiMWA Coastal A, CBRA, CRS discount, SLOSH depth, state evac zone, USGS elevation, FEMA NRI, OpenFEMA disaster history, 0-100 risk score, and UI-ready findings."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Risk Summary (Address - GeoJSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/risk-summary?address=326 W Marion Ave, Punta Gorda, FL 33950&format=geojson",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "risk-summary"
+              ],
+              "query": [
+                {
+                  "key": "address",
+                  "value": "326 W Marion Ave, Punta Gorda, FL 33950"
+                },
+                {
+                  "key": "format",
+                  "value": "geojson"
+                }
+              ]
+            },
+            "description": "Composite v3.0 risk report for a US street address returned as an RFC 7946 GeoJSON Feature."
+          },
+          "response": []
+        },
+        {
+          "name": "POST Risk Summary Batch (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"address\": \"326 W Marion Ave, Punta Gorda, FL 33950\"\n    },\n    {\n      \"id\": \"2\",\n      \"lat\": 26.9298,\n      \"lon\": -82.0454\n    }\n  ],\n  \"format\": \"json\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/risk-summary/batch",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "risk-summary",
+                "batch"
+              ]
+            },
+            "description": "Batch flood-risk enrichment for up to 100 items (addresses or coordinates) with deduplication, Census batch geocoding, and per-item error isolation."
+          },
+          "response": [
+            {
+              "name": "200 Batch JSON",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    { \"id\": \"1\", \"address\": \"326 W Marion Ave, Punta Gorda, FL 33950\" },\n    { \"id\": \"2\", \"lat\": 26.9298, \"lon\": -82.0454 }\n  ],\n  \"format\": \"json\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/v1/risk-summary/batch",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "risk-summary",
+                    "batch"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"results\": [\n    { \"id\": \"1\", \"ok\": true, \"error\": null, \"data\": { \"risk\": { \"score\": 68, \"level\": \"high\" } } },\n    { \"id\": \"2\", \"ok\": true, \"error\": null, \"data\": { \"risk\": { \"score\": 68, \"level\": \"high\" } } }\n  ],\n  \"summary\": {\n    \"total\": 2,\n    \"succeeded\": 2,\n    \"failed\": 0,\n    \"deduplicated\": 0\n  },\n  \"meta\": {\n    \"version\": \"3.0.0\",\n    \"cached\": false,\n    \"stale\": false,\n    \"sources_queried\": [\"fema_nfhl\", \"usgs_epqs\", \"slosh_cog\", \"state_evac\", \"fema_crs\", \"fema_nri\", \"openfema\", \"usfws_cbra\"],\n    \"partial_failures\": [],\n    \"latency_ms\": 412\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST Risk Summary Batch (GeoJSON FeatureCollection)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"address\": \"326 W Marion Ave, Punta Gorda, FL 33950\"\n    },\n    {\n      \"id\": \"2\",\n      \"lat\": 26.9298,\n      \"lon\": -82.0454\n    }\n  ],\n  \"format\": \"geojson\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/risk-summary/batch",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "risk-summary",
+                "batch"
+              ]
+            },
+            "description": "Batch flood-risk enrichment returned as an RFC 7946 GeoJSON FeatureCollection."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
