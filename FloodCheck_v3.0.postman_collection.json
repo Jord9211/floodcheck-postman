@@ -2,18 +2,23 @@
   "info": {
     "_postman_id": "b7c2d9a1-4f8e-4c3a-9d12-fc3000000002",
     "name": "FloodCheck API v3.0",
-    "description": "Official Postman Collection for FloodCheck v3.0 by JordySupport LLC.\n\nProvides FEMA NFHL flood zones, FIRM panels, LOMA/LOMR map amendments, LiMWA Coastal A flags, USFWS CBRA, FEMA CRS automatic discounts, NHC SLOSH storm-surge depths, multi-state evacuation zones, USGS elevation, FEMA NRI risk scores, OpenFEMA disaster history, and batch enrichment.\n\nSupports both RapidAPI Gateway (`X-RapidAPI-Key` + `X-RapidAPI-Host`) and Direct Railway Origin (`X-Web-App-Secret`).",
+    "description": "Official Postman Collection for FloodCheck v3.0 by JordySupport LLC.\n\nProvides FEMA NFHL flood zones, FIRM panels, LOMA/LOMR map amendments, LiMWA Coastal A flags, USFWS CBRA, FEMA CRS automatic discounts, NHC SLOSH storm-surge depths, multi-state evacuation zones, USGS elevation, FEMA NRI risk scores, OpenFEMA disaster history, and batch enrichment.\n\nDefaults to Direct FloodCheck API (https://api.floodcheck.us with X-API-Key) and also supports RapidAPI Gateway (X-RapidAPI-Key + X-RapidAPI-Host) and Direct Railway Origin (X-Web-App-Secret).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "base_url",
-      "value": "https://floodcheck-api-v1-1.p.rapidapi.com",
+      "value": "https://api.floodcheck.us",
+      "type": "string"
+    },
+    {
+      "key": "X-API-Key",
+      "value": "YOUR_FLOODCHECK_API_KEY",
       "type": "string"
     },
     {
       "key": "X-RapidAPI-Key",
-      "value": "YOUR_RAPIDAPI_KEY",
+      "value": "",
       "type": "string"
     },
     {
@@ -29,7 +34,7 @@
   ],
   "item": [
     {
-      "name": "Health",
+      "name": "Health & Credits",
       "description": "Service health and upstream circuit-breaker status endpoints (unauthenticated).",
       "item": [
         {
@@ -94,6 +99,49 @@
             "description": "Lightweight uptime probe returning HTTP 200 with empty body."
           },
           "response": []
+        },
+        {
+          "name": "GET Credits Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-RapidAPI-Key",
+                "value": "{{X-RapidAPI-Key}}",
+                "type": "text",
+                "disabled": true
+              },
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "{{X-RapidAPI-Host}}",
+                "type": "text",
+                "disabled": true
+              },
+              {
+                "key": "X-Web-App-Secret",
+                "value": "{{X-Web-App-Secret}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/credits",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "credits"
+              ]
+            },
+            "description": "Check remaining prepaid credits for your FloodCheck API key (free, 0 credits charged)."
+          },
+          "response": []
         }
       ]
     },
@@ -107,14 +155,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -155,14 +210,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -214,9 +276,18 @@
                     "flood-zone"
                   ],
                   "query": [
-                    { "key": "lat", "value": "26.9298" },
-                    { "key": "lon", "value": "-82.0454" },
-                    { "key": "format", "value": "geojson" }
+                    {
+                      "key": "lat",
+                      "value": "26.9298"
+                    },
+                    {
+                      "key": "lon",
+                      "value": "-82.0454"
+                    },
+                    {
+                      "key": "format",
+                      "value": "geojson"
+                    }
                   ]
                 }
               },
@@ -239,14 +310,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -283,14 +361,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -336,14 +421,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -382,14 +474,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -428,14 +527,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -479,14 +585,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -531,14 +644,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -577,14 +697,21 @@
             "method": "GET",
             "header": [
               {
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
+                "type": "text"
+              },
+              {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
@@ -623,25 +750,32 @@
             "method": "POST",
             "header": [
               {
-                "key": "Content-Type",
-                "value": "application/json",
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
                 "type": "text"
               },
               {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
                 "value": "{{X-Web-App-Secret}}",
                 "type": "text",
                 "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
@@ -712,25 +846,32 @@
             "method": "POST",
             "header": [
               {
-                "key": "Content-Type",
-                "value": "application/json",
+                "key": "X-API-Key",
+                "value": "{{X-API-Key}}",
                 "type": "text"
               },
               {
                 "key": "X-RapidAPI-Key",
                 "value": "{{X-RapidAPI-Key}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-RapidAPI-Host",
                 "value": "{{X-RapidAPI-Host}}",
-                "type": "text"
+                "type": "text",
+                "disabled": true
               },
               {
                 "key": "X-Web-App-Secret",
                 "value": "{{X-Web-App-Secret}}",
                 "type": "text",
                 "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "body": {
