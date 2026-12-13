@@ -147,7 +147,7 @@
     },
     {
       "name": "Flood Zone",
-      "description": "FEMA NFHL flood zone determination by coordinates or US street address.",
+      "description": "Informational FEMA NFHL flood zone screening by coordinates or US street address (not an official SFHDF).",
       "item": [
         {
           "name": "GET Flood Zone (Coordinates - JSON)",
@@ -179,7 +179,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/flood-zone?lat=26.9298&lon=-82.0454",
+              "raw": "{{base_url}}/v1/flood-zone?lat=32.7765&lon=-79.9311",
               "host": [
                 "{{base_url}}"
               ],
@@ -190,12 +190,12 @@
               "query": [
                 {
                   "key": "lat",
-                  "value": "26.9298",
+                  "value": "32.7765",
                   "description": "Latitude (WGS84, -90 to 90)"
                 },
                 {
                   "key": "lon",
-                  "value": "-82.0454",
+                  "value": "-79.9311",
                   "description": "Longitude (WGS84, -180 to 180)"
                 }
               ]
@@ -234,7 +234,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/flood-zone?lat=26.9298&lon=-82.0454&format=geojson",
+              "raw": "{{base_url}}/v1/flood-zone?lat=32.7765&lon=-79.9311&format=geojson",
               "host": [
                 "{{base_url}}"
               ],
@@ -245,11 +245,11 @@
               "query": [
                 {
                   "key": "lat",
-                  "value": "26.9298"
+                  "value": "32.7765"
                 },
                 {
                   "key": "lon",
-                  "value": "-82.0454"
+                  "value": "-79.9311"
                 },
                 {
                   "key": "format",
@@ -267,7 +267,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{base_url}}/v1/flood-zone?lat=26.9298&lon=-82.0454&format=geojson",
+                  "raw": "{{base_url}}/v1/flood-zone?lat=32.7765&lon=-79.9311&format=geojson",
                   "host": [
                     "{{base_url}}"
                   ],
@@ -278,11 +278,11 @@
                   "query": [
                     {
                       "key": "lat",
-                      "value": "26.9298"
+                      "value": "32.7765"
                     },
                     {
                       "key": "lon",
-                      "value": "-82.0454"
+                      "value": "-79.9311"
                     },
                     {
                       "key": "format",
@@ -300,7 +300,7 @@
                   "value": "application/geo+json"
                 }
               ],
-              "body": "{\n  \"type\": \"Feature\",\n  \"geometry\": {\n    \"type\": \"Point\",\n    \"coordinates\": [-82.0454, 26.9298]\n  },\n  \"properties\": {\n    \"query\": { \"lat\": 26.9298, \"lon\": -82.0454 },\n    \"flood_zone\": {\n      \"zone\": \"AE\",\n      \"in_sfha\": true,\n      \"base_flood_elevation_ft\": 9.0\n    },\n    \"meta\": {\n      \"version\": \"3.0.0\",\n      \"cached\": false,\n      \"stale\": false,\n      \"sources_queried\": [\"fema_nfhl\"],\n      \"partial_failures\": [],\n      \"latency_ms\": 182\n    }\n  }\n}"
+              "body": "{\n  \"type\": \"Feature\",\n  \"geometry\": {\n    \"type\": \"Point\",\n    \"coordinates\": [-79.9311, 32.7765]\n  },\n  \"properties\": {\n    \"query\": { \"lat\": 32.7765, \"lon\": -79.9311 },\n    \"flood_zone\": {\n      \"zone\": \"AE\",\n      \"in_sfha\": true,\n      \"base_flood_elevation_ft\": 9.0\n    },\n    \"meta\": {\n      \"version\": \"3.0.0\",\n      \"cached\": false,\n      \"stale\": false,\n      \"sources_queried\": [\"fema_nfhl\"],\n      \"partial_failures\": [],\n      \"latency_ms\": 182\n    }\n  }\n}"
             }
           ]
         },
@@ -334,7 +334,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/flood-zone/by-address?address=326 W Marion Ave, Punta Gorda, FL 33950",
+              "raw": "{{base_url}}/v1/flood-zone/by-address?address=80 Broad St, Charleston, SC 29401",
               "host": [
                 "{{base_url}}"
               ],
@@ -346,7 +346,7 @@
               "query": [
                 {
                   "key": "address",
-                  "value": "326 W Marion Ave, Punta Gorda, FL 33950",
+                  "value": "80 Broad St, Charleston, SC 29401",
                   "description": "US street address (minimum 5 characters)"
                 }
               ]
@@ -385,7 +385,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/flood-zone/by-address?address=326 W Marion Ave, Punta Gorda, FL 33950&format=geojson",
+              "raw": "{{base_url}}/v1/flood-zone/by-address?address=80 Broad St, Charleston, SC 29401&format=geojson",
               "host": [
                 "{{base_url}}"
               ],
@@ -397,7 +397,7 @@
               "query": [
                 {
                   "key": "address",
-                  "value": "326 W Marion Ave, Punta Gorda, FL 33950"
+                  "value": "80 Broad St, Charleston, SC 29401"
                 },
                 {
                   "key": "format",
@@ -445,7 +445,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/storm-surge?lat=26.9298&lon=-82.0454",
+              "raw": "{{base_url}}/v1/storm-surge?lat=32.7765&lon=-79.9311",
               "host": [
                 "{{base_url}}"
               ],
@@ -456,11 +456,11 @@
               "query": [
                 {
                   "key": "lat",
-                  "value": "26.9298"
+                  "value": "32.7765"
                 },
                 {
                   "key": "lon",
-                  "value": "-82.0454"
+                  "value": "-79.9311"
                 }
               ]
             },
@@ -498,7 +498,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/storm-surge?address=326 W Marion Ave, Punta Gorda, FL 33950&format=geojson",
+              "raw": "{{base_url}}/v1/storm-surge?address=80 Broad St, Charleston, SC 29401&format=geojson",
               "host": [
                 "{{base_url}}"
               ],
@@ -509,7 +509,7 @@
               "query": [
                 {
                   "key": "address",
-                  "value": "326 W Marion Ave, Punta Gorda, FL 33950"
+                  "value": "80 Broad St, Charleston, SC 29401"
                 },
                 {
                   "key": "format",
@@ -551,7 +551,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/surge-depth?lat=26.9298&lon=-82.0454&category=3",
+              "raw": "{{base_url}}/v1/surge-depth?lat=32.7765&lon=-79.9311&category=3",
               "host": [
                 "{{base_url}}"
               ],
@@ -562,11 +562,11 @@
               "query": [
                 {
                   "key": "lat",
-                  "value": "26.9298"
+                  "value": "32.7765"
                 },
                 {
                   "key": "lon",
-                  "value": "-82.0454"
+                  "value": "-79.9311"
                 },
                 {
                   "key": "category",
@@ -609,7 +609,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/surge-depth?address=326 W Marion Ave, Punta Gorda, FL 33950&format=geojson",
+              "raw": "{{base_url}}/v1/surge-depth?address=80 Broad St, Charleston, SC 29401&format=geojson",
               "host": [
                 "{{base_url}}"
               ],
@@ -620,7 +620,7 @@
               "query": [
                 {
                   "key": "address",
-                  "value": "326 W Marion Ave, Punta Gorda, FL 33950"
+                  "value": "80 Broad St, Charleston, SC 29401"
                 },
                 {
                   "key": "format",
@@ -668,7 +668,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/risk-summary?lat=26.9298&lon=-82.0454",
+              "raw": "{{base_url}}/v1/risk-summary?lat=32.7765&lon=-79.9311",
               "host": [
                 "{{base_url}}"
               ],
@@ -679,11 +679,11 @@
               "query": [
                 {
                   "key": "lat",
-                  "value": "26.9298"
+                  "value": "32.7765"
                 },
                 {
                   "key": "lon",
-                  "value": "-82.0454"
+                  "value": "-79.9311"
                 }
               ]
             },
@@ -721,7 +721,7 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/v1/risk-summary?address=326 W Marion Ave, Punta Gorda, FL 33950&format=geojson",
+              "raw": "{{base_url}}/v1/risk-summary?address=80 Broad St, Charleston, SC 29401&format=geojson",
               "host": [
                 "{{base_url}}"
               ],
@@ -732,7 +732,7 @@
               "query": [
                 {
                   "key": "address",
-                  "value": "326 W Marion Ave, Punta Gorda, FL 33950"
+                  "value": "80 Broad St, Charleston, SC 29401"
                 },
                 {
                   "key": "format",
@@ -780,7 +780,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"address\": \"326 W Marion Ave, Punta Gorda, FL 33950\"\n    },\n    {\n      \"id\": \"2\",\n      \"lat\": 26.9298,\n      \"lon\": -82.0454\n    }\n  ],\n  \"format\": \"json\"\n}",
+              "raw": "{\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"address\": \"80 Broad St, Charleston, SC 29401\"\n    },\n    {\n      \"id\": \"2\",\n      \"lat\": 32.7765,\n      \"lon\": -79.9311\n    }\n  ],\n  \"format\": \"json\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -813,7 +813,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"items\": [\n    { \"id\": \"1\", \"address\": \"326 W Marion Ave, Punta Gorda, FL 33950\" },\n    { \"id\": \"2\", \"lat\": 26.9298, \"lon\": -82.0454 }\n  ],\n  \"format\": \"json\"\n}"
+                  "raw": "{\n  \"items\": [\n    { \"id\": \"1\", \"address\": \"80 Broad St, Charleston, SC 29401\" },\n    { \"id\": \"2\", \"lat\": 32.7765, \"lon\": -79.9311 }\n  ],\n  \"format\": \"json\"\n}"
                 },
                 "url": {
                   "raw": "{{base_url}}/v1/risk-summary/batch",
@@ -876,7 +876,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"address\": \"326 W Marion Ave, Punta Gorda, FL 33950\"\n    },\n    {\n      \"id\": \"2\",\n      \"lat\": 26.9298,\n      \"lon\": -82.0454\n    }\n  ],\n  \"format\": \"geojson\"\n}",
+              "raw": "{\n  \"items\": [\n    {\n      \"id\": \"1\",\n      \"address\": \"80 Broad St, Charleston, SC 29401\"\n    },\n    {\n      \"id\": \"2\",\n      \"lat\": 32.7765,\n      \"lon\": -79.9311\n    }\n  ],\n  \"format\": \"geojson\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

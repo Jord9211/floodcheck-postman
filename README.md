@@ -5,7 +5,7 @@ Official Postman Collection (v2.1) and Environment template for **FloodCheck v3.
 ## Files
 
 - `FloodCheck_v3.0.postman_collection.json`: Postman Collection v2.1 covering all v3.0 endpoints, `/v1/credits`, and `?format=geojson` examples.
-- `FloodCheck_v3.0.postman_environment.json`: Environment template with direct `https://api.floodcheck.us` defaults plus optional RapidAPI and Direct Railway variables.
+- `FloodCheck_v3.0.postman_environment.json`: Environment template with direct `https://api.floodcheck.us` defaults plus optional RapidAPI variables.
 
 ## Quick Start
 
@@ -24,11 +24,6 @@ Official Postman Collection (v2.1) and Environment template for **FloodCheck v3.
 1. Subscribe at `https://rapidapi.com/jord9211/api/floodcheck-api-v1-1`.
 2. Set `base_url` to `https://floodcheck-api-v1-1.p.rapidapi.com`.
 3. Disable `X-API-Key` and enable `X-RapidAPI-Key` + `X-RapidAPI-Host` in the environment and request headers.
-
-### Mode C: Direct Railway Origin (Internal / Web App Secret)
-
-1. Set `base_url` to `https://floodcheck-api-production.up.railway.app`.
-2. Disable `X-API-Key`, `X-RapidAPI-Key`, and `X-RapidAPI-Host`, and enable `X-Web-App-Secret` with your `WEB_APP_SECRET` value.
 
 ## Included Endpoints
 
