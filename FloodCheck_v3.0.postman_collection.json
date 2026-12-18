@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "b7c2d9a1-4f8e-4c3a-9d12-fc3000000002",
     "name": "FloodCheck API v3.0",
-    "description": "Official Postman Collection for FloodCheck v3.0 by JordySupport LLC.\n\nProvides FEMA NFHL flood zones, FIRM panels, LOMA/LOMR map amendments, LiMWA Coastal A flags, USFWS CBRA, FEMA CRS automatic discounts, NHC SLOSH storm-surge depths, multi-state evacuation zones, USGS elevation, FEMA NRI risk scores, OpenFEMA disaster history, and batch enrichment.\n\nDefaults to Direct FloodCheck API (https://api.floodcheck.us with X-API-Key) and also supports RapidAPI Gateway (X-RapidAPI-Key + X-RapidAPI-Host) and Direct Railway Origin (X-Web-App-Secret).",
+    "description": "Official Postman Collection for FloodCheck v3.0 by JordySupport LLC.\n\nProvides FEMA NFHL flood zones, FIRM panels, LOMA/LOMR map amendments, LiMWA Coastal A flags, USFWS CBRA, FEMA CRS automatic discounts, NHC SLOSH storm-surge depths, multi-state evacuation zones, USGS elevation, FEMA NRI risk scores, OpenFEMA disaster history, and batch enrichment.\n\nDefaults to Direct FloodCheck API (https://api.floodcheck.us with X-API-Key) and also supports RapidAPI Gateway (X-RapidAPI-Key + X-RapidAPI-Host) and Direct Cloud Run Origin (X-Web-App-Secret).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
